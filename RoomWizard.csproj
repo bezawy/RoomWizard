@@ -1,0 +1,110 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<!-- GLOBAL -->
+	<PropertyGroup>
+		<TargetFramework>net48</TargetFramework>
+
+		<LangVersion>latest</LangVersion>
+		<PlatformTarget>x64</PlatformTarget>
+		<ImplicitUsings>true</ImplicitUsings>
+		<UseWPF>true</UseWPF>
+		<UseWindowsForms>true</UseWindowsForms>
+		<OutputType>Library</OutputType>
+
+		<!-- CONFIGURATIONS (ONLY ONCE!) -->
+		<Configurations>
+			Debug R21;Debug R22;Debug R23;Debug R24;Debug R25;
+			Release R21;Release R22;Release R23;Release R24;Release R25
+		</Configurations>
+
+		<BaseOutputPath>D:\OUTPUT\$(TargetFramework)\</BaseOutputPath>
+	</PropertyGroup>
+
+	<!-- REVIT VERSION SWITCH -->
+	<Choose>
+
+		<When Condition="'$(Configuration)'=='Debug R21' Or '$(Configuration)'=='Release R21'">
+			<PropertyGroup>
+				<RevitVersion>2021</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+		</When>
+
+		<When Condition="'$(Configuration)'=='Debug R22' Or '$(Configuration)'=='Release R22'">
+			<PropertyGroup>
+				<RevitVersion>2022</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+		</When>
+
+		<When Condition="'$(Configuration)'=='Debug R23' Or '$(Configuration)'=='Release R23'">
+			<PropertyGroup>
+				<RevitVersion>2023</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+		</When>
+
+		<When Condition="'$(Configuration)'=='Debug R24' Or '$(Configuration)'=='Release R24'">
+			<PropertyGroup>
+				<RevitVersion>2024</RevitVersion>
+				<TargetFramework>net48</TargetFramework>
+			</PropertyGroup>
+		</When>
+
+		<When Condition="'$(Configuration)'=='Debug R25' Or '$(Configuration)'=='Release R25'">
+			<PropertyGroup>
+				<RevitVersion>2025</RevitVersion>
+				<!-- SAFE OPTION -->
+				<TargetFramework>net8.0-windows</TargetFramework>
+			</PropertyGroup>
+		</When>
+
+	</Choose>
+	<ItemGroup>
+	  <None Remove="Resources\grid-16bit - Copy.ico" />
+	  <None Remove="Resources\grid-48bit.ico" />
+	</ItemGroup>
+
+	<!-- PACKAGES -->
+	<!-- DevExpress v23 -->
+	<ItemGroup Condition="'$(Configuration)'=='Debug R24' Or '$(Configuration)'=='Release R24'">
+		<PackageReference Include="DevExpress.Mvvm" Version="23.2.3" />
+		<PackageReference Include="DevExpress.Utils" Version="23.2.3" />
+		<PackageReference Include="DevExpress.Drawing" Version="23.2.3" />
+		<PackageReference Include="DevExpress.Data" Version="23.2.3" />
+		<PackageReference Include="DevExpress.Win" Version="23.2.3" />
+		<PackageReference Include="DevExpress.Win.Design" Version="23.2.3" />
+		<PackageReference Include="ricaun.Revit.UI" Version="0.8.0" />
+	</ItemGroup>
+
+	<!-- DevExpress v25 -->
+	<ItemGroup Condition="'$(Configuration)'=='Debug R25' Or '$(Configuration)'=='Release R25'">
+		<PackageReference Include="DevExpress.Mvvm" Version="25.1.7" />
+		<PackageReference Include="DevExpress.Utils" Version="25.1.7" />
+		<PackageReference Include="DevExpress.Drawing" Version="25.1.7" />
+		<PackageReference Include="DevExpress.Data" Version="25.1.7" />
+		<PackageReference Include="DevExpress.Win" Version="25.1.7" />
+		<PackageReference Include="DevExpress.Win.Design" Version="25.1.7" />
+		<PackageReference Include="ricaun.Revit.UI" Version="0.8.0" />
+	</ItemGroup>
+	<!-- REVIT API -->
+	<ItemGroup>
+		<PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build;compile" PrivateAssets="all" />
+	</ItemGroup>
+	
+	<ItemGroup>
+	  <Resource Include="Resources\grid-16bit - Copy.ico" />
+	  <Resource Include="Resources\grid-48bit.ico" />
+	</ItemGroup>
+
+	<!-- DEBUG REVIT -->
+	<PropertyGroup>
+		<StartAction>Program</StartAction>
+		<StartProgram>C:\Program Files\Autodesk\Revit $(RevitVersion)\Revit.exe</StartProgram>
+	</PropertyGroup>
+
+	<!-- POST BUILD COPY -->
+	<Target Name="PostBuild" AfterTargets="PostBuildEvent">
+		<Exec Command="copy &quot;$(TargetDir)*&quot; &quot;$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\&quot;" />
+	</Target>
+
+</Project>

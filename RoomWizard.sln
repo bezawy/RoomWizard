@@ -1,0 +1,43 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36414.22
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RoomWizard", "RoomWizard.csproj", "{A558CD6D-B254-DF9B-722C-DAADED07F550}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug R21|Any CPU = Debug R21|Any CPU
+		Debug R21|x64 = Debug R21|x64
+		Debug R22|Any CPU = Debug R22|Any CPU
+		Debug R22|x64 = Debug R22|x64
+		Debug R24|Any CPU = Debug R24|Any CPU
+		Debug R24|x64 = Debug R24|x64
+		Debug R25|Any CPU = Debug R25|Any CPU
+		Debug R25|x64 = Debug R25|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R21|Any CPU.ActiveCfg = Debug R21|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R21|Any CPU.Build.0 = Debug R21|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R21|x64.ActiveCfg = Debug R21|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R21|x64.Build.0 = Debug R21|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R22|Any CPU.ActiveCfg = Debug R22|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R22|Any CPU.Build.0 = Debug R22|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R22|x64.ActiveCfg = Debug R22|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R22|x64.Build.0 = Debug R22|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R24|Any CPU.ActiveCfg = Debug R24|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R24|Any CPU.Build.0 = Debug R24|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R24|x64.ActiveCfg = Debug R24|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R24|x64.Build.0 = Debug R24|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R25|Any CPU.ActiveCfg = Debug R25|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R25|Any CPU.Build.0 = Debug R25|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R25|x64.ActiveCfg = Debug R25|Any CPU
+		{A558CD6D-B254-DF9B-722C-DAADED07F550}.Debug R25|x64.Build.0 = Debug R25|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3976A1BB-E54E-4112-8FC2-5A86F3B655E5}
+	EndGlobalSection
+EndGlobal

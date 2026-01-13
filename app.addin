@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<RevitAddIns SDK="2.0">
+	<AddIn Type="Application">
+		<Name>RoomWizard</Name>
+		<Assembly>RoomWizard.dll</Assembly>
+		<AddInId>
+			4D9D3A8C-370E-4536-B10F-6DF07DD2DCAE
+		</AddInId>
+		<FullClassName>RoomWizard.App.App</FullClassName>
+		<VendorId>MyCompanyID</VendorId>
+		<VendorDescription>Description</VendorDescription>
+
+	</AddIn>
+</RevitAddIns>
